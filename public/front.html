@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="Content-Script-Type" content="text/javascript">
+        <meta http-equiv="Content-Style-Type" content="text/css">
+        <title>Top</title>
+        <link rel="stylesheet" href="/css/index.css">
+        <script async="" src="//www.googletagmanager.com/gtm.js?id=GTM-TNPGB6"></script>
+    </head>
+    <body>
+        <div id="wrapper" class="js-top" style="display: block; position: static; top: 0px;">
+            <div id="top01_01">
+                <ul class="top-header">
+                    <li>
+                        <a href="#redeem" class="se top-header-download" data-se-label="SE_WAVE_OK" data-sound-assigned="true">
+                            <span class="top-header-label" data-message="top01_01_004">Enter Download Code</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/shelf" class="se top-header-ranking" data-se-label="SE_WAVE_OK" data-sound-assigned="true">
+                            <span class="top-header-label" data-message="top01_01_003">Charts</span>
+                        </a>
+                    </li>
+                    <li id="sel_news">
+                        <a href="#news" class="se top-header-news" data-se-label="SE_WAVE_OK" data-sound-assigned="true">
+                            <span class="top-header-label" data-message="top01_01_001">News</span>
+                            <span id="top_unread_news" class="top-news-off"></span>
+                        </a>
+                    </li>
+                    <li>
+                        <div class="top-header-search">
+                            <input type="text" id="sel_keyword" name="freeword" value="" placeholder="" keyboard="full" minlength="0" maxlength="50" class="keyword top-header-freeword">
+                        </div>
+                    </li>
+                </ul>
+                <ul id="el-top" class="top-main" data-isloaded="false">
+                    <li>
+                        <p class="top-loading" data-message="common01_01_068">Loading...</p>
+                    </li>
+                </ul>
+            </div>
+            <div id="self_menu_bar">
+                <ul id="ft_navi">
+                    <li id="top_link_01" class="top">
+                        <div class="se" data-href="#top" data-se-label="SE_WAVE_OK_SUB" data-sound-assigned="true">
+                            <span>Front Page</span>
+                        </div>
+                    </li>
+                    <li id="top_link_02" class="menu">
+                        <div>
+                            <img src="/img/img_unknown_MiiIcon.png" width="70" hieght="70">
+                            <br>
+                            <span>My Menu</span>
+                        </div>
+                    </li>
+                    <li id="top_link_03" class="balance">
+                        <div class="se" data-href="/money" data-se-label="SE_WAVE_OK_SUB" data-sound-assigned="true">
+                            <span>Balance:</span>
+                            <span id="balance"></span>
+                        </div>
+                    </li>
+                    <li id="top_link_04" class="search">
+                        <div class="se" data-href="/always" data-se-label="SE_WAVE_OK_SUB" data-sound-assigned="true">
+                            <span>Search</span>
+                        </div>
+                    </li>
+                    <li id="top_link_05" class="back" style="display: none;">
+                        <div data-href>
+                            <span>Back</span>
+                        </div>
+                    </li>
+                    <li id="top_link_06" class="exit">
+                        <div data-href>
+                            <span>Close</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div id="wrapper" class="js-redeem" style="display: none;">
+        <!--div id="wrapper" class="js-redeem"-->
+            <div id="top03_01" class="soft-redeem">
+                <div class="soft-redeem-header">
+                    <h1 data-message="top03_01_001">Enter Download Code</h1>
+                </div>
+                <div class="soft-redeem-main">
+                    <div class="soft-redeem-message">
+                        <h2 data-message="top03_01_002">If you have a download code, you can enter it here<br>to download software and add-on content.</h2>
+                        <p class="soft-redeem-redownload" data-message="top03_01_003">To redownload content for a code you've already redeemed,<br>go to Menu ⇒ Your Downloads, then choose<br>the software or add-on content you wish to download.</p>
+                    </div>
+                    <input type="text" name="redeem_num" value="" placeholder="Enter the download code." keyboard="nnid" invalidchar="downloadcode" capslock="true" maxlength="16" minlength="16" separate="0x00000888" class="soft-redeem-textbox">
+
+                    <div id="sel_redeem_next" class="soft-redeem-next" style="display: none;">
+                        <a href="#" id="evt_redeem" class="se" data-se-label="SE_WAVE_OK" data-sound-assigned="true">
+                            <span data-message="common01_01_033">Next</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div id="sel_menu_bar"><ul id="ft_navi"><li id="top_link_01" class="top"><div data-href="#top" class="se" data-se-label="SE_WAVE_OK_SUB" data-sound-assigned="true"><span>Front Page</span></div></li><li id="top_link_02" class="menu"><div data-href=""><img src="http://samura.thomisacheeseball.org/miicon/" width="70" height="70"><br><span>Menu</span></div></li><li id="top_link_03" class="balance"><div data-href="money01_01.html" class="se" data-se-label="SE_WAVE_OK_SUB" data-sound-assigned="true"><span>Balance:</span><span id="balance">0.00 ¥</span></div></li><li id="top_link_04" class="search"><div data-href="always02_01.html" class="se" data-se-label="SE_WAVE_OK_SUB" data-sound-assigned="true"><span>Search</span></div></li><li id="top_link_05" class="back"><div data-href=""><span>Back</span></div></li></ul></div>
+                <div style="display: none">
+                <!-- string textbox -->
+                    <span id="str_redeem_num" data-message="top03_01_007">Enter the download code.</span>
+                    <span id="dialog_msg" data-message="top03_01_005">You entered a Nintendo eShop
+                    activation code.
+
+                    These funds will now be added
+                    to your balance.</span>
+                    <span id="dialog_msg_block_prepaid" data-message="top03_01_006">You have entered a Nintendo eShop activation
+                    code. However, such codes are not useable
+                    in your country of residence.</span>
+                    <span id="dialog_msg_DL" data-message="top03_03_001">No download code is necessary, as you
+                    have already purchased this product or
+                    downloaded it before.</span>
+                    <span id="dialog_msg_invalid" data-message="top03_01_008">The download code could not be
+                    recognised. Please check the code
+                    and try entering it again.</span>
+                    <span id="dialog_msg_unused_char" data-message="top03_01_009">The code could not be recognised.
+                    Please check the code carefully
+                    and try entering it again.
+
+                    Note that hyphens and the letters
+                    I, O and Z are not used.
+                    Please check that you have not used
+                    any of these characters by mistake.</span>
+                    <span id="dialog_ok" data-message="common01_01_006">OK</span>
+                </div>
+            <!--/div-->
+        </div>
+        <script type="text/javascript" src="/js/minified/boot.js?ts=1661318669" onerror="alert('Failure loading Js Code boot, Please verify that it is available');"></script>
+    </body>
+</html>
